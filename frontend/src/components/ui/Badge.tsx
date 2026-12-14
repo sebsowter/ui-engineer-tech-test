@@ -3,28 +3,38 @@
 import styled, { css } from "styled-components";
 import type { TradeStatus } from "@/lib/schemas";
 
+// The reference badge in its default "subtle" tone: a tinted fill and a
+// transparent hairline. --badge-line carries the reference's outline colour
+// for each tone, ready for an outlined variant.
+
 type Tone = "neutral" | "warn" | "success" | "danger" | "muted";
 
 const toneStyles = {
   neutral: css`
     --badge-fill: var(--bg-tint);
     --badge-ink: var(--fg-secondary);
+    --badge-line: var(--border-default);
   `,
   warn: css`
     --badge-fill: var(--status-warning-tint);
     --badge-ink: var(--status-warning-on-subtle);
+    --badge-line: var(--status-warning-border-subtle);
   `,
   success: css`
     --badge-fill: var(--status-success-tint);
     --badge-ink: var(--status-success-on-subtle);
+    --badge-line: var(--status-success-border-subtle);
   `,
   danger: css`
     --badge-fill: var(--status-danger-tint);
     --badge-ink: var(--status-danger-on-subtle);
+    --badge-line: var(--status-danger-border-subtle);
   `,
+  // No reference equivalent: neutral with quieter ink, for deleted trades.
   muted: css`
     --badge-fill: var(--bg-tint);
     --badge-ink: var(--fg-tertiary);
+    --badge-line: var(--border-default);
   `,
 };
 
@@ -35,7 +45,8 @@ export const Badge = styled.span<{ $tone?: Tone }>`
   height: var(--control-xs-height);
   padding: 0 var(--space-4);
   border: var(--border-width-hairline) solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-small);
+  corner-shape: var(--corner-shape-smooth);
   background: var(--badge-fill);
   color: var(--badge-ink);
   font-size: var(--text-meta);
