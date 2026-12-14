@@ -9,12 +9,14 @@ import { EmailsPanel } from "@/components/EmailsPanel";
 import { NotesPanel } from "@/components/NotesPanel";
 import { EmptyState } from "@/components/ui";
 
-// The reference's small link, spaced like its page-head back link.
+// The reference's small page-head back link. It sits outside the header
+// stack here, so its 8px combines the reference's --space-4 margin with the
+// drawer stack's --space-4 gap.
 const Back = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-8);
   color: var(--fg-link);
   font-size: var(--text-meta);
   line-height: var(--text-meta-line-height);
@@ -24,7 +26,32 @@ const Back = styled(Link)`
   &:hover {
     text-decoration: underline;
   }
+
+  svg {
+    flex: 0 0 auto;
+  }
 `;
+
+// The reference's "arrowleft" glyph, inlined: the app has no icon set, and
+// this is the only icon the page needs.
+function ArrowLeft() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5" />
+    </svg>
+  );
+}
 
 // Two equal columns that stack once either would drop below --measure-tight.
 // The system has no layout token for this, so the text measure stands in.
@@ -46,7 +73,12 @@ export default function TradeDetailPage({
   const { id } = use(params);
   const query = useGetTradeQuery(id);
 
-  const back = <Back href="/trades">← Back to trades</Back>;
+  const back = (
+    <Back href="/trades">
+      <ArrowLeft />
+      Back to trades
+    </Back>
+  );
 
   if (query.isLoading) {
     return (
