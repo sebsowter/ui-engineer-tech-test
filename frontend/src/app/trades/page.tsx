@@ -60,33 +60,25 @@ const SkeletonRow = styled.div`
   &:last-child {
     border-bottom: 0;
   }
+`;
 
-  &::before {
-    content: "";
-    position: relative;
-    width: 60%;
-    height: var(--space-12);
-    border-radius: var(--radius-mark);
-    background: var(--skeleton-base);
-  }
-
-  &:nth-child(even)::before {
-    width: 45%;
-  }
+// One full-width bar per row: the reference has no table skeleton to copy,
+// so the rows stay uniform rather than inventing a rhythm.
+const SkeletonBar = styled.span`
+  position: relative;
+  flex: 1;
+  height: var(--space-12);
+  border-radius: var(--radius-mark);
+  background: var(--skeleton-base);
 
   &::after {
     content: "";
     position: absolute;
-    width: 60%;
-    height: var(--space-12);
-    border-radius: var(--radius-mark);
+    inset: 0;
+    border-radius: inherit;
     background: var(--skeleton-pulse);
     opacity: 0;
     animation: ${pulse} 1200ms var(--easing-standard) infinite;
-  }
-
-  &:nth-child(even)::after {
-    width: 45%;
   }
 `;
 
@@ -95,7 +87,9 @@ function TableSkeleton() {
     <SkeletonFrame aria-hidden="true">
       <SkeletonHead />
       {Array.from({ length: 8 }, (_, i) => (
-        <SkeletonRow key={i} />
+        <SkeletonRow key={i}>
+          <SkeletonBar />
+        </SkeletonRow>
       ))}
     </SkeletonFrame>
   );
