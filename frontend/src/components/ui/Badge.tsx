@@ -3,9 +3,8 @@
 import styled, { css } from "styled-components";
 import type { TradeStatus } from "@/lib/schemas";
 
-// The reference badge in its default "subtle" tone: a tinted fill and a
-// transparent hairline. --badge-line carries the reference's outline colour
-// for each tone, ready for an outlined variant.
+// The reference badge. Each tone sets a fill, ink and outline colour; the
+// variant below picks the filled or outlined look.
 
 type Tone = "neutral" | "warn" | "success" | "danger" | "muted";
 
@@ -38,7 +37,21 @@ const toneStyles = {
   `,
 };
 
-export const Badge = styled.span<{ $tone?: Tone }>`
+// "subtle" fills with the tone's tint (reference drawer header). "outlined"
+// drops the fill for a --badge-line hairline (reference blotter rows).
+type Variant = "subtle" | "outlined";
+
+const variantStyles = {
+  subtle: css`
+    background: var(--badge-fill);
+  `,
+  outlined: css`
+    background: none;
+    border-color: var(--badge-line);
+  `,
+};
+
+export const Badge = styled.span<{ $tone?: Tone; $variant?: Variant }>`
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
@@ -47,7 +60,6 @@ export const Badge = styled.span<{ $tone?: Tone }>`
   border: var(--border-width-hairline) solid transparent;
   border-radius: var(--radius-small);
   corner-shape: var(--corner-shape-smooth);
-  background: var(--badge-fill);
   color: var(--badge-ink);
   font-size: var(--text-meta);
   line-height: var(--text-meta-line-height);
@@ -57,6 +69,7 @@ export const Badge = styled.span<{ $tone?: Tone }>`
   font-variant-numeric: tabular-nums;
 
   ${({ $tone = "neutral" }) => toneStyles[$tone]}
+  ${({ $variant = "subtle" }) => variantStyles[$variant]}
 `;
 
 export function statusTone(status: TradeStatus): Tone {
