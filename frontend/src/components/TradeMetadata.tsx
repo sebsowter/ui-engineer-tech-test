@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import styled from "styled-components";
 import { Badge, Panel, statusTone } from "./ui";
 import { formatDate, formatNotional } from "@/lib/format";
@@ -68,10 +69,18 @@ const Facts = styled.dl`
   }
 `;
 
-export function TradeMetadata({ trade }: { trade: TradeDetail }) {
+export function TradeMetadata({
+  trade,
+  back,
+}: {
+  trade: TradeDetail;
+  /** The page's back link, shown first in the header as in the reference drawer. */
+  back?: ReactNode;
+}) {
   return (
     <>
       <Head>
+        {back}
         <Caption>{trade.trade_id}</Caption>
         <Title>{trade.counterparty_name}</Title>
         <Tags>

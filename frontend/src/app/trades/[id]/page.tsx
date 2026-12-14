@@ -9,14 +9,17 @@ import { EmailsPanel } from "@/components/EmailsPanel";
 import { NotesPanel } from "@/components/NotesPanel";
 import { Button, EmptyState } from "@/components/ui";
 
-// The reference's small page-head back link. It sits outside the header
-// stack here, so its 8px combines the reference's --space-4 margin with the
-// drawer stack's --space-4 gap.
-const Back = styled(Link)`
+// The reference's small page-head back link (.page-head-back). In the drawer
+// header it sits 8px above the caption: its --space-4 margin plus the stack's
+// --space-4 gap. Our header stack has a --space-2 gap, so inside it the margin
+// is --space-6; on its own (loading and error states) it is the full 8px.
+const Back = styled(Link)<{ $inHeader?: boolean }>`
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: var(--space-4);
-  margin-bottom: var(--space-8);
+  margin-bottom: ${({ $inHeader }) =>
+    $inHeader ? "var(--space-6)" : "var(--space-8)"};
   color: var(--fg-link);
   font-size: var(--text-meta);
   line-height: var(--text-meta-line-height);
@@ -93,8 +96,8 @@ export default function TradeDetailPage({
   const { id } = use(params);
   const query = useGetTradeQuery(id);
 
-  const back = (
-    <Back href="/trades">
+  const back = (inHeader = false) => (
+    <Back href="/trades" $inHeader={inHeader}>
       <ArrowLeft />
       Back to trades
     </Back>
@@ -103,7 +106,7 @@ export default function TradeDetailPage({
   if (query.isLoading) {
     return (
       <div>
-        {back}
+        {back()}
         <p role="status">Loading trade...</p>
       </div>
     );
@@ -117,7 +120,7 @@ export default function TradeDetailPage({
       (query.error.status === 404 || query.error.status === 422);
     return (
       <div>
-        {back}
+        {back()}
         <div role="alert">
           <EmptyState
             title={notFound ? "Trade not found" : "Couldn't load this trade"}
@@ -143,9 +146,8 @@ export default function TradeDetailPage({
 
   return (
     <div>
-      {back}
       <Surface>
-        <TradeMetadata trade={trade} />
+        <TradeMetadata trade={trade} back={back(true)} />
         <Grid>
           <EmailsPanel emails={trade.emails} />
           <NotesPanel
