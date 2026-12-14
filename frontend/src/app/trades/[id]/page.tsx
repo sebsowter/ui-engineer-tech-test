@@ -9,12 +9,18 @@ import { EmailsPanel } from "@/components/EmailsPanel";
 import { NotesPanel } from "@/components/NotesPanel";
 import { EmptyState } from "@/components/ui";
 
+// The reference's small link, spaced like its page-head back link.
 const Back = styled(Link)`
-  display: inline-block;
-  margin-bottom: ${({ theme }) => theme.space.lg};
-  color: ${({ theme }) => theme.colors.accent};
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  color: var(--fg-link);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta-line-height);
+  font-weight: var(--text-meta-weight);
   text-decoration: none;
-  font-size: ${({ theme }) => theme.fontSizes.sm};
+
   &:hover {
     text-decoration: underline;
   }
@@ -22,8 +28,8 @@ const Back = styled(Link)`
 
 const Grid = styled.div`
   display: flex;
-  gap: ${({ theme }) => theme.space.lg};
-  margin-top: ${({ theme }) => theme.space.xl};
+  gap: var(--space-stack);
+  margin-top: var(--space-stack);
 
   > section {
     flex: 1;
