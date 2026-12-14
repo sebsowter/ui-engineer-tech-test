@@ -72,10 +72,13 @@ export const Badge = styled.span<{ $tone?: Tone; $variant?: Variant }>`
   ${({ $variant = "subtle" }) => variantStyles[$variant]}
 `;
 
+// Tones for the filled status badge in the trade header. The reference drawer
+// shows Disputed, Errored and Rejected as danger; it has no confirmed,
+// submitted or deleted badge, so those keep their own tones.
 export function statusTone(status: TradeStatus): Tone {
   switch (status) {
     case "dispute":
-      return "warn";
+      return "danger";
     case "submitted":
       return "neutral";
     case "confirmed":
