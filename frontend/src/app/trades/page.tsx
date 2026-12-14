@@ -50,15 +50,11 @@ const SkeletonHead = styled.div`
   border-bottom: var(--border-width-hairline) solid var(--border-divider);
 `;
 
-// One cell per table column, padded like the table's cells.
-const SKELETON_COLUMNS = 6;
-
 const SkeletonRow = styled.div`
-  display: grid;
-  grid-template-columns: repeat(${SKELETON_COLUMNS}, minmax(0, 1fr));
+  display: flex;
   align-items: center;
   height: var(--row-tall);
-  padding: 0 var(--space-8) 0 var(--space-12);
+  padding: 0 var(--space-12);
   border-bottom: var(--border-width-hairline) solid var(--border-divider);
 
   &:last-child {
@@ -66,12 +62,11 @@ const SkeletonRow = styled.div`
   }
 `;
 
-// A short bar in each cell at a fixed fraction of the column, the same on
-// every row. The reference has no table skeleton to copy, so this reads as a
-// table without inventing a varied rhythm.
+// One full-width bar per row: the reference has no table skeleton to copy,
+// so the rows stay uniform rather than inventing a rhythm.
 const SkeletonBar = styled.span`
   position: relative;
-  width: 60%;
+  flex: 1;
   height: var(--space-12);
   border-radius: var(--radius-mark);
   background: var(--skeleton-base);
@@ -93,9 +88,7 @@ function TableSkeleton() {
       <SkeletonHead />
       {Array.from({ length: 8 }, (_, i) => (
         <SkeletonRow key={i}>
-          {Array.from({ length: SKELETON_COLUMNS }, (_, j) => (
-            <SkeletonBar key={j} />
-          ))}
+          <SkeletonBar />
         </SkeletonRow>
       ))}
     </SkeletonFrame>
