@@ -143,7 +143,7 @@ export function NotesPanel({ tradeId, status, notes }: NotesPanelProps) {
           <div className="row">
             <span className="count">{draft.length} / 500</span>
             <Button type="submit" disabled={isLoading}>
-              {isLoading ? "Saving…" : "Save note"}
+              {isLoading ? "Saving..." : "Save note"}
             </Button>
           </div>
           {error ? (

@@ -44,7 +44,7 @@ export default function TradeDetailPage({
     return (
       <div>
         {back}
-        <p role="status">Loading trade…</p>
+        <p role="status">Loading trade...</p>
       </div>
     );
   }
