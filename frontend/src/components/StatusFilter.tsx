@@ -46,6 +46,14 @@ const Segment = styled.button<{ $active: boolean }>`
   .count {
     color: var(--fg-tertiary);
   }
+
+  /* This component sets its own box-shadow, which would hide the global
+     focus ring, so add the ring back (with the lift when active), as the
+     reference's segmented control does. */
+  &:focus-visible {
+    box-shadow: ${({ $active }) =>
+      $active ? "var(--focus-ring), var(--elevation-low)" : "var(--focus-ring)"};
+  }
 `;
 
 interface StatusFilterProps {

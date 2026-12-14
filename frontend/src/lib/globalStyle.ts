@@ -24,7 +24,15 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   :focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.accent};
-    outline-offset: 2px;
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  /* box-shadow is dropped in forced-colours mode, so fall back to an outline. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: var(--border-width-rule) solid CanvasText;
+      outline-offset: var(--space-2);
+    }
   }
 `;
