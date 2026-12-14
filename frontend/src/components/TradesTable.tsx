@@ -41,16 +41,26 @@ const Table = styled.table`
   }
 
   td {
-    height: var(--row-tall);
+    height: var(--row-lg);
     color: var(--fg-default);
   }
 
+  /* Whole-row click, as in the reference blotter: the trade ID link is
+     stretched over the row (see TradeLink), so the row keeps one link, one
+     tab stop and native middle-click / open in new tab. */
   tbody tr {
-    transition: background-color 300ms ease-in;
+    position: relative;
+    transition: background-color var(--duration-quick) var(--easing-standard);
   }
 
   tbody tr:hover {
     background: var(--state-hover);
+  }
+
+  /* Keyboard focus tints the row like the reference, instead of a ring
+     around the stretched link. */
+  tbody tr:has(a:focus-visible) {
+    background: var(--state-press);
   }
 
   tbody tr:last-child td {
@@ -59,9 +69,17 @@ const Table = styled.table`
 `;
 
 const TradeLink = styled(Link)`
-  color: #00a88b;
+  color: var(--fg-link);
   text-decoration: none;
-  &:hover {
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    box-shadow: none;
     text-decoration: underline;
   }
 `;

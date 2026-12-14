@@ -53,7 +53,7 @@ const SkeletonHead = styled.div`
 const SkeletonRow = styled.div`
   display: flex;
   align-items: center;
-  height: var(--row-tall);
+  height: var(--row-lg);
   padding: 0 var(--space-12);
   border-bottom: var(--border-width-hairline) solid var(--border-divider);
 
