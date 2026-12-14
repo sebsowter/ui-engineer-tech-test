@@ -7,7 +7,7 @@ import { useGetTradeQuery } from "@/lib/api/tradesApi";
 import { TradeMetadata } from "@/components/TradeMetadata";
 import { EmailsPanel } from "@/components/EmailsPanel";
 import { NotesPanel } from "@/components/NotesPanel";
-import { EmptyState } from "@/components/ui";
+import { Button, EmptyState } from "@/components/ui";
 
 // The reference's small page-head back link. It sits outside the header
 // stack here, so its 8px combines the reference's --space-4 margin with the
@@ -104,7 +104,14 @@ export default function TradeDetailPage({
             description={
               notFound
                 ? "It may have been removed, or the link is wrong."
-                : "Check the API is running on http://localhost:8000, then reload."
+                : "Something went wrong on our side. Try again in a moment."
+            }
+            actions={
+              notFound ? undefined : (
+                <Button $variant="secondary" $size="sm" onClick={() => query.refetch()}>
+                  Try again
+                </Button>
+              )
             }
           />
         </div>
