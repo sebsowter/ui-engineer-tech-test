@@ -26,14 +26,16 @@ const Back = styled(Link)`
   }
 `;
 
+// Two equal columns that stack once either would drop below --measure-tight.
+// The system has no layout token for this, so the text measure stands in.
 const Grid = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--measure-tight)), 1fr)
+  );
   gap: var(--space-stack);
   margin-top: var(--space-stack);
-
-  > section {
-    flex: 1;
-  }
 `;
 
 export default function TradeDetailPage({
