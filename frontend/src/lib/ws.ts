@@ -20,12 +20,18 @@ function wsUrl(): string {
   );
 }
 
-export function useAssistantStream() {
+// Connects the first time `enabled` is true (the drawer opens) and then stays
+// connected, so closing and reopening the drawer keeps the conversation.
+export function useAssistantStream(enabled = true) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [connected, setConnected] = useState(false);
+  const [wanted, setWanted] = useState(enabled);
   const socketRef = useRef<WebSocket | null>(null);
 
+  if (enabled && !wanted) setWanted(true);
+
   useEffect(() => {
+    if (!wanted) return;
     const ws = new WebSocket(wsUrl());
     socketRef.current = ws;
 
@@ -58,7 +64,7 @@ export function useAssistantStream() {
       ws.close();
       socketRef.current = null;
     };
-  }, []);
+  }, [wanted]);
 
   const send = useCallback((text: string) => {
     const trimmed = text.trim();
