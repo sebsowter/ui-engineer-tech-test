@@ -7,6 +7,7 @@ import { useGetTradeQuery } from "@/lib/api/tradesApi";
 import { TradeMetadata } from "@/components/TradeMetadata";
 import { EmailsPanel } from "@/components/EmailsPanel";
 import { NotesPanel } from "@/components/NotesPanel";
+import { EmptyState } from "@/components/ui";
 
 const Back = styled(Link)`
   display: inline-block;
@@ -37,19 +38,45 @@ export default function TradeDetailPage({
   const { id } = use(params);
   const query = useGetTradeQuery(id);
 
+  const back = <Back href="/trades">← Back to trades</Back>;
+
   if (query.isLoading) {
-    return <div>loading...</div>;
+    return (
+      <div>
+        {back}
+        <p role="status">Loading trade...</p>
+      </div>
+    );
   }
 
   if (query.isError || !query.data) {
-    return null;
+    // 404: no such trade. 422: the id in the URL isn't a valid UUID.
+    const notFound =
+      !!query.error &&
+      "status" in query.error &&
+      (query.error.status === 404 || query.error.status === 422);
+    return (
+      <div>
+        {back}
+        <div role="alert">
+          <EmptyState
+            title={notFound ? "Trade not found" : "Couldn't load this trade"}
+            description={
+              notFound
+                ? "It may have been removed, or the link is wrong."
+                : "Check the API is running on http://localhost:8000, then reload."
+            }
+          />
+        </div>
+      </div>
+    );
   }
 
   const trade = query.data;
 
   return (
     <div>
-      <Back href="/trades">← Back to trades</Back>
+      {back}
       <TradeMetadata trade={trade} />
       <Grid>
         <EmailsPanel emails={trade.emails} />

@@ -49,7 +49,12 @@ export const tradesApi = createApi({
         body: { content },
       }),
       transformResponse: (raw: unknown) => NoteSchema.parse(raw),
-      invalidatesTags: ["Trades"],
+      // Refetch the trade's detail (so the new note shows) and the list
+      // (so has_notes stays in step).
+      invalidatesTags: (_result, _err, { tradeId }) => [
+        { type: "Trade", id: tradeId },
+        { type: "Trades", id: "LIST" },
+      ],
     }),
   }),
 });

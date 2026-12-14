@@ -98,7 +98,7 @@ export function NotesPanel({ tradeId, status, notes }: NotesPanelProps) {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!draft.trim()) return;
+    if (isLoading || !draft.trim()) return;
     submitNote({ tradeId, content: draft }).then((result) => {
       if (!("error" in result)) {
         setDraft("");
@@ -131,7 +131,7 @@ export function NotesPanel({ tradeId, status, notes }: NotesPanelProps) {
       )}
 
       {canSubmit ? (
-        <Form onSubmit={onSubmit}>
+        <Form onSubmit={onSubmit} aria-busy={isLoading}>
           <label htmlFor="note">Add a note</label>
           <textarea
             id="note"
@@ -142,7 +142,9 @@ export function NotesPanel({ tradeId, status, notes }: NotesPanelProps) {
           />
           <div className="row">
             <span className="count">{draft.length} / 500</span>
-            <Button type="submit">Save note</Button>
+            <Button type="submit" disabled={isLoading}>
+              {isLoading ? "Saving..." : "Save note"}
+            </Button>
           </div>
           {error ? (
             <p className="error">
@@ -151,7 +153,6 @@ export function NotesPanel({ tradeId, status, notes }: NotesPanelProps) {
                 : "Something went wrong. Please try again."}
             </p>
           ) : null}
-          {isLoading ? null : null}
         </Form>
       ) : null}
     </Panel>
