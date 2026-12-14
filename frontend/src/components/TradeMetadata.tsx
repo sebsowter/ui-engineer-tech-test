@@ -2,7 +2,7 @@
 
 import styled from "styled-components";
 import { Badge, statusTone } from "./ui";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatNotional } from "@/lib/format";
 import type { TradeDetail } from "@/lib/schemas";
 
 const Wrap = styled.div`
@@ -68,7 +68,9 @@ export function TradeMetadata({ trade }: { trade: TradeDetail }) {
         </Field>
         <Field>
           <dt>Notional</dt>
-          <dd>{trade.notional_amount.toLocaleString("en-US")}</dd>
+          <dd>
+            {formatNotional(trade.notional_amount, trade.currency_code)}
+          </dd>
         </Field>
         <Field>
           <dt>Trade date</dt>
