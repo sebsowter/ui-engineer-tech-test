@@ -1,29 +1,16 @@
 "use client";
 
 import { use } from "react";
-import Link from "next/link";
 import styled from "styled-components";
 import { useGetTradeQuery } from "@/lib/api/tradesApi";
 import { TradeMetadata } from "@/components/TradeMetadata";
 import { EmailsPanel } from "@/components/EmailsPanel";
 import { NotesPanel } from "@/components/NotesPanel";
-import { EmptyState } from "@/components/ui";
+import { EmptyState, Link } from "@/components/ui";
 
-// The reference's small link, spaced like its page-head back link.
+// Spaced like the reference's page-head back link.
 const Back = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
   margin-bottom: var(--space-4);
-  color: var(--fg-link);
-  font-size: var(--text-meta);
-  line-height: var(--text-meta-line-height);
-  font-weight: var(--text-meta-weight);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 `;
 
 const Grid = styled.div`
@@ -44,7 +31,11 @@ export default function TradeDetailPage({
   const { id } = use(params);
   const query = useGetTradeQuery(id);
 
-  const back = <Back href="/trades">← Back to trades</Back>;
+  const back = (
+    <Back href="/trades" $size="sm">
+      ← Back to trades
+    </Back>
+  );
 
   if (query.isLoading) {
     return (

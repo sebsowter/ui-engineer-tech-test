@@ -5,3 +5,4 @@ export { Panel } from "./Panel";
 export { EmptyState } from "./EmptyState";
 export { Spinner } from "./Spinner";
 export { Dialog } from "./Dialog";
+export { Link } from "./Link";
