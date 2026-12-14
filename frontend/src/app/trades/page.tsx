@@ -7,7 +7,7 @@ import { useListTradesQuery } from "@/lib/api/tradesApi";
 import { TradeStatusSchema, type TradeStatus } from "@/lib/schemas";
 import { StatusFilter } from "@/components/StatusFilter";
 import { TradesTable } from "@/components/TradesTable";
-import { EmptyState } from "@/components/ui";
+import { Button, EmptyState } from "@/components/ui";
 
 const Header = styled.div`
   display: flex;
@@ -160,10 +160,17 @@ function TradesPageInner() {
       {query.isLoading ? (
         <TableSkeleton />
       ) : query.isError ? (
-        <EmptyState
-          title="Failed to load trades"
-          description="Check the API is running on http://localhost:8000."
-        />
+        <div role="alert">
+          <EmptyState
+            title="Couldn't load trades"
+            description="Something went wrong on our side. Try again in a moment."
+            actions={
+              <Button $variant="secondary" $size="sm" onClick={() => query.refetch()}>
+                Try again
+              </Button>
+            }
+          />
+        </div>
       ) : (
         <TradesTable trades={trades} />
       )}
