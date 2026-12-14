@@ -2,7 +2,7 @@
 
 import styled from "styled-components";
 import Link from "next/link";
-import { Badge, statusTone } from "./ui";
+import { Badge } from "./ui";
 import { formatDate, formatNotional } from "@/lib/format";
 import type { Trade } from "@/lib/schemas";
 
@@ -95,7 +95,7 @@ export function TradesTable({ trades }: TradesTableProps) {
               <td>{formatNotional(t.notional_amount, t.currency_code)}</td>
               <td>{formatDate(t.trade_date)}</td>
               <td>
-                <Badge $tone={statusTone(t.status)}>{t.status}</Badge>
+                <Badge $variant="outlined">{t.status}</Badge>
               </td>
             </tr>
           ))}
