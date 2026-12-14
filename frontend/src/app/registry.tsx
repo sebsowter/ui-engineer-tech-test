@@ -19,9 +19,10 @@ export default function StyledComponentsRegistry({
 
   if (typeof window !== "undefined") return <>{children}</>;
 
+  // No enableVendorPrefixes: the client renders without them, so prefixing on
+  // the server alone produced different CSS, different class hashes and a
+  // hydration mismatch once the server started rendering the page.
   return (
-    <StyleSheetManager sheet={sheet.instance} enableVendorPrefixes>
-      {children}
-    </StyleSheetManager>
+    <StyleSheetManager sheet={sheet.instance}>{children}</StyleSheetManager>
   );
 }

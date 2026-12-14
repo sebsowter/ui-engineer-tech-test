@@ -1,12 +1,25 @@
 // Use these helpers for any trade amounts or dates shown in the UI.
 
-export function formatNotional(amount: number, currency: string): string {
-  try {
-    return new Intl.NumberFormat("en-US", {
+// Intl.NumberFormat is expensive to construct, and the blotter formats every
+// row on every render. One formatter per currency is built once and reused.
+const notionalFormatters = new Map<string, Intl.NumberFormat>();
+
+function notionalFormatter(currency: string): Intl.NumberFormat {
+  let formatter = notionalFormatters.get(currency);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat("en-US", {
       style: "currency",
       currency,
       maximumFractionDigits: 0,
-    }).format(amount);
+    });
+    notionalFormatters.set(currency, formatter);
+  }
+  return formatter;
+}
+
+export function formatNotional(amount: number, currency: string): string {
+  try {
+    return notionalFormatter(currency).format(amount);
   } catch {
     return `${currency} ${amount.toLocaleString("en-US")}`;
   }

@@ -40,7 +40,13 @@ export const store = configureStore({
     }).concat(tradesApi.middleware),
 });
 
-export const persistor = persistStore(store);
+// Started from the client after mount (see app/providers.tsx), once only.
+let persistor: ReturnType<typeof persistStore> | null = null;
+
+export function startPersistence() {
+  persistor ??= persistStore(store);
+  return persistor;
+}
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

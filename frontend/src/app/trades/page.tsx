@@ -28,43 +28,70 @@ const FilterRow = styled.div`
   margin-bottom: var(--space-16);
 `;
 
-const shimmer = keyframes`
-  from { left: -40%; }
-  to { left: 100%; }
+// The reference's busy pulse. Only opacity animates, so it stays on the
+// compositor; reduced motion stops it through the tokens' global rule.
+const pulse = keyframes`
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+`;
+
+// Mirrors the trades table's frame, header and row heights so nothing moves
+// when the data arrives.
+const SkeletonFrame = styled.div`
+  background: var(--bg-default);
+  border: var(--border-width-hairline) solid var(--border-default);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+`;
+
+const SkeletonHead = styled.div`
+  height: var(--row-md);
+  background: var(--bg-subtle);
+  border-bottom: var(--border-width-hairline) solid var(--border-divider);
 `;
 
 const SkeletonRow = styled.div`
+  display: flex;
+  align-items: center;
+  height: var(--row-tall);
+  padding: 0 var(--space-12);
+  border-bottom: var(--border-width-hairline) solid var(--border-divider);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+`;
+
+// One full-width bar per row: the reference has no table skeleton to copy,
+// so the rows stay uniform rather than inventing a rhythm.
+const SkeletonBar = styled.span`
   position: relative;
-  overflow: hidden;
-  height: var(--row-lg);
-  margin-bottom: var(--space-4);
-  border-radius: var(--radius-small);
-  background: #eef0ef;
+  flex: 1;
+  height: var(--space-12);
+  border-radius: var(--radius-mark);
+  background: var(--skeleton-base);
 
   &::after {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -40%;
-    width: 40%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.7),
-      transparent
-    );
-    animation: ${shimmer} 1.2s linear infinite;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--skeleton-pulse);
+    opacity: 0;
+    animation: ${pulse} 1200ms var(--easing-standard) infinite;
   }
 `;
 
 function TableSkeleton() {
   return (
-    <div>
+    <SkeletonFrame aria-hidden="true">
+      <SkeletonHead />
       {Array.from({ length: 8 }, (_, i) => (
-        <SkeletonRow key={i} />
+        <SkeletonRow key={i}>
+          <SkeletonBar />
+        </SkeletonRow>
       ))}
-    </div>
+    </SkeletonFrame>
   );
 }
 

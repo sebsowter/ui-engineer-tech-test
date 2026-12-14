@@ -105,7 +105,7 @@ const InputForm = styled.form`
 export function AssistantDrawer() {
   const dispatch = useAppDispatch();
   const open = useAppSelector((s) => s.ui.assistantOpen);
-  const { messages, send, connected } = useAssistantStream();
+  const { messages, send, connected } = useAssistantStream(open);
   const [draft, setDraft] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
 
