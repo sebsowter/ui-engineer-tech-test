@@ -3,14 +3,13 @@
 import styled from "styled-components";
 import type { ReactNode } from "react";
 
-// A reference frame (raised surface, hairline border, surface radius) holding
-// a drawer module: a caption-style heading over the content.
+// The reference's drawer module (.drawer-module): no frame of its own, just
+// a caption-style heading over the content. The surface it sits on draws the
+// hairlines between modules.
 const PanelRoot = styled.section`
   min-width: 0;
-  overflow: hidden;
-  background: var(--bg-raised);
-  border: var(--border-width-hairline) solid var(--border-default);
-  border-radius: var(--radius-surface);
+  padding: var(--space-row-y);
+  background: var(--bg-default);
 `;
 
 const PanelHeader = styled.header`
@@ -18,7 +17,7 @@ const PanelHeader = styled.header`
   align-items: center;
   justify-content: space-between;
   gap: var(--space-stack-tight);
-  padding: var(--space-row-y) var(--space-row-y) 0;
+  margin-bottom: var(--space-stack-tight);
 
   h2 {
     margin: 0;
@@ -32,7 +31,7 @@ const PanelHeader = styled.header`
 `;
 
 const PanelBody = styled.div`
-  padding: var(--space-stack-tight) var(--space-row-y) var(--space-row-y);
+  min-width: 0;
 `;
 
 interface PanelProps {

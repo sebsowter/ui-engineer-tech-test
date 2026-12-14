@@ -6,13 +6,15 @@ import { formatDate, formatNotional } from "@/lib/format";
 import type { TradeDetail } from "@/lib/schemas";
 
 // Laid out like the reference's trade drawer header (caption, heading, tags),
-// with Home's page-title size since this is a full page.
+// with Home's page-title size since this is a full page. It is the first
+// module on the page surface, padded like the drawer header.
 const Head = styled.header`
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   min-width: 0;
-  margin-bottom: var(--space-stack-loose);
+  padding: var(--space-row-y);
+  background: var(--bg-default);
 `;
 
 const Caption = styled.p`

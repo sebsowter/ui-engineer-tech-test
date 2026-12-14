@@ -53,16 +53,36 @@ function ArrowLeft() {
   );
 }
 
+// One white surface for the trade, like the reference drawer: its modules
+// (header, Key economics, the Emails/Notes row) are divided by hairlines
+// rather than floating as separate boxes. The hairlines are the divider
+// colour showing through a 1px gap between white modules; --border-divider is
+// translucent, so it is layered over white to match a border on white. The drawer is
+// docked and square; this one floats on the page, so it takes the surface
+// radius like the trades table frame.
+const Surface = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--border-width-hairline);
+  overflow: clip;
+  background:
+    linear-gradient(var(--border-divider), var(--border-divider)),
+    var(--bg-default);
+  border: var(--border-width-hairline) solid var(--border-default);
+  border-radius: var(--radius-surface);
+`;
+
 // Two equal columns that stack once either would drop below --measure-tight.
 // The system has no layout token for this, so the text measure stands in.
+// Its 1px gap shows the surface's hairline colour: vertical side by side,
+// horizontal when stacked.
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(
     auto-fit,
     minmax(min(100%, var(--measure-tight)), 1fr)
   );
-  gap: var(--space-stack);
-  margin-top: var(--space-stack);
+  gap: var(--border-width-hairline);
 `;
 
 export default function TradeDetailPage({
@@ -124,15 +144,17 @@ export default function TradeDetailPage({
   return (
     <div>
       {back}
-      <TradeMetadata trade={trade} />
-      <Grid>
-        <EmailsPanel emails={trade.emails} />
-        <NotesPanel
-          tradeId={trade.id}
-          status={trade.status}
-          notes={trade.notes}
-        />
-      </Grid>
+      <Surface>
+        <TradeMetadata trade={trade} />
+        <Grid>
+          <EmailsPanel emails={trade.emails} />
+          <NotesPanel
+            tradeId={trade.id}
+            status={trade.status}
+            notes={trade.notes}
+          />
+        </Grid>
+      </Surface>
     </div>
   );
 }
