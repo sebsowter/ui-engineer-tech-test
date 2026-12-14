@@ -3,31 +3,36 @@
 import styled from "styled-components";
 import type { ReactNode } from "react";
 
+// A reference frame (raised surface, hairline border, surface radius) holding
+// a drawer module: a caption-style heading over the content.
 const PanelRoot = styled.section`
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.lg};
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg-raised);
+  border: var(--border-width-hairline) solid var(--border-default);
+  border-radius: var(--radius-surface);
 `;
 
 const PanelHeader = styled.header`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: ${({ theme }) => theme.space.md};
-  padding: ${({ theme }) =>
-    `${theme.space.md} ${theme.space.lg}`};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  gap: var(--space-stack-tight);
+  padding: var(--space-row-y) var(--space-row-y) 0;
 
   h2 {
     margin: 0;
-    font-size: ${({ theme }) => theme.fontSizes.md};
-    font-weight: ${({ theme }) => theme.weights.semibold};
+    color: var(--fg-tertiary);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption-line-height);
+    font-weight: var(--text-caption-weight);
+    letter-spacing: var(--text-caption-tracking);
+    text-transform: var(--text-caption-transform);
   }
 `;
 
 const PanelBody = styled.div`
-  padding: ${({ theme }) => theme.space.lg};
+  padding: var(--space-stack-tight) var(--space-row-y) var(--space-row-y);
 `;
 
 interface PanelProps {

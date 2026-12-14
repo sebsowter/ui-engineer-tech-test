@@ -2,26 +2,29 @@
 
 import styled from "styled-components";
 
+// The reference's empty-state at its md size: centred, no frame of its own.
 const Wrap = styled.div`
-  border: 1px dashed ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.bg};
-  border-radius: ${({ theme }) => theme.radii.md};
-  padding: ${({ theme }) =>
-    `${theme.space.xl} ${theme.space.lg}`};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-stack-loose) var(--space-16);
   text-align: center;
+  color: var(--fg-tertiary);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line-height);
+  font-weight: var(--text-body-weight);
 `;
 
 const Title = styled.p`
   margin: 0;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.weights.medium};
-  color: ${({ theme }) => theme.colors.textMuted};
+  font-weight: var(--weight-semibold);
+  color: var(--fg-secondary);
 `;
 
 const Description = styled.p`
-  margin: ${({ theme }) => `${theme.space.xs} 0 0`};
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  color: ${({ theme }) => theme.colors.textFaint};
+  margin: 0;
 `;
 
 interface EmptyStateProps {
