@@ -1,86 +1,93 @@
 "use client";
 
 import styled from "styled-components";
-import { Badge, statusTone } from "./ui";
+import { Badge, Panel, statusTone } from "./ui";
 import { formatDate, formatNotional } from "@/lib/format";
 import type { TradeDetail } from "@/lib/schemas";
 
-const Wrap = styled.div`
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.lg};
-  padding: ${({ theme }) => theme.space.xl};
-`;
-
-const Top = styled.div`
+// Laid out like the reference's trade drawer header (caption, heading, tags),
+// with Home's page-title size since this is a full page.
+const Head = styled.header`
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.space.md};
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-bottom: var(--space-stack-loose);
 `;
 
-const Id = styled.p`
+const Caption = styled.p`
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  color: ${({ theme }) => theme.colors.textFaint};
+  color: var(--fg-tertiary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta-line-height);
+  font-weight: var(--text-meta-weight);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 `;
 
 const Title = styled.h1`
-  margin: ${({ theme }) => `${theme.space.xs} 0 0`};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.weights.semibold};
+  margin: 0;
+  color: var(--fg-default);
+  font-size: var(--text-title);
+  line-height: var(--text-title-line-height);
+  font-weight: var(--text-title-weight);
+  letter-spacing: var(--text-title-tracking);
 `;
 
-const Fields = styled.dl`
-  margin: ${({ theme }) => `${theme.space.xl} 0 0`};
+const Tags = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+`;
+
+// The reference's facts list: label and value in two columns.
+const Facts = styled.dl`
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: ${({ theme }) => theme.space.lg};
-`;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4) var(--space-row-y);
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--text-meta-line-height);
+  font-weight: var(--text-meta-weight);
 
-const Field = styled.div`
   dt {
-    font-size: ${({ theme }) => theme.fontSizes.xs};
-    text-transform: uppercase;
-    color: ${({ theme }) => theme.colors.textFaint};
+    color: var(--fg-tertiary);
+    font-size: var(--text-label);
+    line-height: var(--text-label-line-height);
+    font-weight: var(--text-label-weight);
   }
+
   dd {
-    margin: 4px 0 0;
-    font-size: ${({ theme }) => theme.fontSizes.md};
+    margin: 0;
+    color: var(--fg-default);
+    overflow-wrap: anywhere;
   }
 `;
 
 export function TradeMetadata({ trade }: { trade: TradeDetail }) {
   return (
-    <Wrap>
-      <Top>
-        <div>
-          <Id>{trade.trade_id}</Id>
-          <Title>{trade.counterparty_name}</Title>
-        </div>
-        <Badge $tone={statusTone(trade.status)}>{trade.status}</Badge>
-      </Top>
-      <Fields>
-        <Field>
+    <>
+      <Head>
+        <Caption>{trade.trade_id}</Caption>
+        <Title>{trade.counterparty_name}</Title>
+        <Tags>
+          <Badge $tone={statusTone(trade.status)}>{trade.status}</Badge>
+        </Tags>
+      </Head>
+      <Panel title="Key economics">
+        <Facts>
           <dt>Product</dt>
           <dd>{trade.product_type}</dd>
-        </Field>
-        <Field>
           <dt>Notional</dt>
-          <dd>
-            {formatNotional(trade.notional_amount, trade.currency_code)}
-          </dd>
-        </Field>
-        <Field>
+          <dd>{formatNotional(trade.notional_amount, trade.currency_code)}</dd>
           <dt>Trade date</dt>
           <dd>{formatDate(trade.trade_date)}</dd>
-        </Field>
-        <Field>
           <dt>Maturity</dt>
           <dd>{formatDate(trade.maturity_date)}</dd>
-        </Field>
-      </Fields>
-    </Wrap>
+        </Facts>
+      </Panel>
+    </>
   );
 }
