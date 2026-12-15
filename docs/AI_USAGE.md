@@ -12,7 +12,7 @@ Migrate the trade details header and meta data. Compared styles against the `<h1
 
 Email thread migration and amendments, including newest first and older emails collapsed. Referred to Lattice detail panel to compare the result and checked the tests pass.
 
-Migration of Notes section, with Submit disabled when empty. Referred to Lattice detail panel to compare the result and checked the tests pass.
+Migration of Notes section, with "Save note" disabled when empty. Referred to Lattice detail panel to compare the result and checked the tests pass.
 
 Replace the back link icon with an SVG. Validated the results by comparing screenshots.
 
