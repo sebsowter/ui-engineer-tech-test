@@ -2,7 +2,7 @@
 
 ## Part 2: Migration
 
-- Decided to audit and fix bugs first.
+- Decided to audit, run tests test and fix bugs first.
 - Used Home page title size for heading because detail view is a full page.
 - Decided to refine the back link arrow icon treatment after Claude's first pass.
 - Initially the Key economics, Emails and Notes sections were created as panels on grey with gaps between them. I asked for revisions to this so panels were separated by keylines.

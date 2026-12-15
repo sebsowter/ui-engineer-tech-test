@@ -4,15 +4,15 @@
 
 I divided the delegations into areas of concern.
 
-Bug audit and fixes concerning trade detail view. After some reporting and recommendations I delegated a group of fixes to Claude to address them in one PR. This resolved an issue where the notes were not appearing in the UI after saving, a missing saving state, the loading and error states, and missing notional currency. I tested the forms manually.
+Bug audit and fixes concerning trade detail view. After some reporting and recommendations I delegated a group of fixes to Claude to address them in one PR. This resolved an issue where the notes were not appearing in the UI after saving, a missing saving state, the loading and error states, and missing notional currency. I tested the forms manually and checked the associated tests passed.
 
 Apply tokens to primitives used by the trade details and replace the global focus ring. I tested these changes by comparing against the reference, tabbing across elements and inspecting elements.
 
 Migrate the trade details header and meta data. Compared styles against the `<h1>` title in Home by inspecting the element.
 
-Email thread migration and amendments, including newest first and older emails collapsed. Referred to Lattice detail panel to compare the result.
+Email thread migration and amendments, including newest first and older emails collapsed. Referred to Lattice detail panel to compare the result and checked the associated tests passed.
 
-Migration of Notes section, with Submit disabled when empty. Referred to Lattice detail panel to compare the result.
+Migration of Notes section, with Submit disabled when empty. Referred to Lattice detail panel to compare the result and checked the associated tests passed.
 
 Replace the back link icon with an SVG. Validated the results by comparing screenshots.
 
@@ -40,6 +40,6 @@ I asked Claude to measure the Blotter status badges against the reference and ch
 
 ## Next time
 
-I drafted my AUDIT.md before getting Claude involved. And I had to recontextualise Claude that the AUDIT.md content was partly from the repo and partly my own draft text. I'd give Claude context of the raw repo first, and then introduce my draft text.
+I drafted my AUDIT.md before getting Claude involved. I had to recontextualise Claude that the AUDIT.md content was partly from the repo and partly my own draft text. I'd give Claude context of the raw repo first, and then introduce my draft text.
 
 Establish naming conventions at the start of the conversation or in project context - what I am referring to when I say "blotter", "lattice", "home" etc.
