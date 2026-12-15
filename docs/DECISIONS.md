@@ -14,7 +14,7 @@
 - No icon set.
 - No layout token for the column breakpoint, `--measure-tight` was used as a stand-in.
 - Hiding the input focus ring on mouse focus needs a script.
-- See [AUDIT.md: The system itself](AUDIT.md#the-system-itself)
+- See [AUDIT.md: The system itself](AUDIT.md#the-system-itself).
 
 ## Other things I noticed
 
@@ -33,5 +33,5 @@ Fixed some problems with the skeleton loaders as they did not align with the blo
 What you would do with more time.
 
 - Remove the 1200px max-width centered layout, the rounded corners from container, and migrate to use a full screen layout.
-- Update the logo in the header
-- Other points mentioned in [AUDIT.md: 1b. Closing the gap](AUDIT.md#1b-closing-the-gap)
+- Update the logo in the header.
+- Other points mentioned in [AUDIT.md: 1b. Closing the gap](AUDIT.md#1b-closing-the-gap).
