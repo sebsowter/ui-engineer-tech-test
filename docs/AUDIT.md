@@ -6,7 +6,7 @@
 
 ### Page Title
 
-Comparing the blotter heading "Trades" to the reference's Home page heading "Good morning, Elena Varga", the token used for the text size (`--text-heading-lg` with font size 18px) is inconsistent with the title ramps in the reference (`--text-title` with font size 24px).
+Comparing the Blotter heading "Trades" to the reference's Home page heading "Good morning, Elena Varga", the token used for the text size (`--text-heading-lg` with font size 18px) is inconsistent with the title ramps in the reference (`--text-title` with font size 24px).
 
 Considering the Lattice page in the reference does not include a page heading, the title may not feature in future designs. I'd want to clarify the heading rules with design.
 
@@ -29,7 +29,7 @@ The focus ring is set to 2px #2352db outline in globalStyle.ts, whereas the refe
 Address before merge:
 
 - The rows are 48px high using token `--row-tall`, compared with 40px in reference Lattice which uses token `--row-lg`. Updated during development (PR 11).
-- The skeleton is barely visible, does not use the `--skeleton` tokens. Its row heights do not match the blotter which causes a visible jump after the data loads. I'd like the skeleton tokens used and layout matched to the blotter to avoid the jump. Additionally, the pulse animates left which forces layout updates on every frame. These issues were addressed (PR 10).
+- The skeleton is barely visible, does not use the `--skeleton` tokens. Its row heights do not match the Blotter which causes a visible jump after the data loads. I'd like the skeleton tokens used and layout matched to the Blotter to avoid the jump. Additionally, the pulse animates left which forces layout updates on every frame. These issues were addressed (PR 10).
 - The Trade ID link uses a hard-coded colour #00a88b instead of token `--fg-link`. Resolved (PR 11).
 - The row hover uses a 300ms with ease-in transition which feels sluggish when hovering. In the reference the hover state uses a 110ms background-color transition using tokens `--duration-quick` and `--easing-standard`. This was updated (PR 11).
 - The click to open the detail is restricted to the Trade ID link. The entire rows should be clickable to open the detail. Addressed (PR 11).
@@ -43,9 +43,9 @@ Merge and follow-up:
 
 ### Status Badges
 
-The blotter's in-table status badges use coloured pills with a full (999px) radius. The reference's in-table status badges have a transparent background, an outline and a 6px radius and use `--fg-secondary` text for every status. The in-table badges should use the same outlined variant.
+The Blotter's in-table status badges use coloured pills with a full (999px) radius. The reference's in-table status badges have a transparent background, an outline and a 6px radius and use `--fg-secondary` text for every status. The in-table badges should use the same outlined variant.
 
-I would request a follow-up change.
+I would request a follow-up.
 
 Resolved during development (PR 7).
 
@@ -85,13 +85,13 @@ Then update the layout so we are no longer using a 1200px max-width and are inst
 
 Replace the segmented-control component used for the filters, as it does not seem appropriate for the use-case and conflicts with the approach used the reference Lattice.
 
-Tackle the responsive work to support a range of viewports, panel scroll behaviour, and sticky headers in the blotter table.
+Tackle the responsive work to support a range of viewports, panel scroll behaviour, and sticky headers in the Blotter table.
 
 I would ask design:
 
-- Does the blotter need a page heading?
-- Can they clarify how we should handle multi-select filters for the blotter?
-- How they intend to handle the blotter layout across different viewports.
+- Does the Blotter need a page heading?
+- Can they clarify how we should handle multi-select filters for the Blotter?
+- How they intend to handle the Blotter layout across different viewports.
 
 ## The system itself
 

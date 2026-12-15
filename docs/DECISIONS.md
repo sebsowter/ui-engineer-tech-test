@@ -14,7 +14,7 @@
 - No icon set.
 - No layout token for the column breakpoint, `--measure-tight` was used as a stand-in.
 - Hiding the input focus ring on mouse focus needs a script.
-- See [AUDIT.md: The system itself](AUDIT.md#the-system-itself).
+- See [AUDIT.md: The system itself](AUDIT.md#the-system-itself) for more details.
 
 ## Other things I noticed
 
@@ -24,14 +24,12 @@
 
 ## Part 3: Finesse
 
-Updated the blotter row heights to 40px, updated the links to stretch over whole row so full row clickable, and shortened the duration of the row hover transition. The blotter felt more responsive to the mouse after the changes, but one downside to that - it's no longer possible to drag-select text in a row. Tested by using mouse and keyboard tabs.
+Updated the Blotter row heights to 40px, updated the links to stretch over whole row so full row clickable, and shortened the duration of the row hover transition. The Blotter felt more responsive to the mouse after the changes, but one downside to that - it's no longer possible to drag-select text in a row. Tested by using mouse and keyboard tabs.
 
-Fixed some problems with the skeleton loaders as they did not align with the blotter rows and the animations were causing layout work every frame. Used throttling in Chrome to test them.
+Fixed some problems with the skeleton loaders as they did not align with the Blotter rows and the animations were causing layout work every frame. Used throttling in Chrome to test them.
 
 ## Next
 
-What you would do with more time.
-
 - Remove the 1200px max-width centered layout, the rounded corners from container, and migrate to use a full screen layout.
 - Update the logo in the header.
-- Other points mentioned in [AUDIT.md: 1b. Closing the gap](AUDIT.md#1b-closing-the-gap).
+- More details in [AUDIT.md: 1b. Closing the gap](AUDIT.md#1b-closing-the-gap).
