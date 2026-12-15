@@ -4,7 +4,7 @@
 
 - Decided to audit and fix bugs first.
 - Used Home page title size for heading because detail view is a full page.
-- Decided to refine the back link arrow icon treatment after claude's first pass.
+- Decided to refine the back link arrow icon treatment after Claude's first pass.
 - Initially the Key economics, Emails and Notes sections were created as panels on grey with gaps between them. I asked for revisions to this so panels were separated by keylines.
 - I wrapped details page content in white box with rounded corners, which is a deviation from the reference, but would intend to revisit that after the 1200px max-width layout was removed.
 

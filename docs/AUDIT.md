@@ -61,7 +61,7 @@ Page scroll handling not set - currently the page uses a default body scroll, wh
 
 ### Bugs and Performance
 
-Claude produced a list of bugs and suggested performance updates (list below written by claude).
+Claude produced a list of bugs and suggested performance updates (list below written by Claude).
 
 - PersistGate blanked the page (PR 10). PersistGate loading={null} rendered nothing until saved state loaded, which threw away the server HTML. Saved state now loads after the first render, and the /trades server HTML went from 19KB with no content to 35KB with the page.
 - Hydration mismatch (PR 10). The styled-components registry had enableVendorPrefixes on the server only, so server and client class names differed. PersistGate had hidden this. Removing the server-only prefixing made the class names match.
