@@ -2,8 +2,6 @@
 
 ## Part 2: Migration
 
-Decisions you made while migrating the trade detail page: where you followed the reference, where you deviated, and why.
-
 - Decided to audit and fix bugs first.
 - Used Home page title size for heading because detail view is a full page.
 - Decided to refine the back link arrow icon treatment after claude's first pass.
