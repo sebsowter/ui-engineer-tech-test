@@ -61,8 +61,8 @@ function ArrowLeft() {
 // rather than floating as separate boxes. The hairlines are the divider
 // colour showing through a 1px gap between white modules; --border-divider is
 // translucent, so it is layered over white to match a border on white. The drawer is
-// docked and square; this one floats on the page, so it takes the surface
-// radius like the trades table frame.
+// docked and square; this one floats on the page, so it takes the radius of
+// the reference's .table-frame (--radius-control), matching the trades table.
 const Surface = styled.div`
   display: flex;
   flex-direction: column;
@@ -72,7 +72,7 @@ const Surface = styled.div`
     linear-gradient(var(--border-divider), var(--border-divider)),
     var(--bg-default);
   border: var(--border-width-hairline) solid var(--border-default);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-control);
 `;
 
 // Two equal columns that stack once either would drop below --measure-tight.
