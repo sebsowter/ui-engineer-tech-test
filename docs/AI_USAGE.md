@@ -10,6 +10,8 @@ Keep each bullet specific. "I used Cursor for 40% of the code" is not useful. "I
 
 AI tools can't see what you see. Tell us how you checked their visual claims: DevTools measurements, screenshots side by side with the reference, the Performance panel.
 
+-
+
 ## Delegated
 
 What I delegated and gave to AI to implement wholesale, and how I checked the result. 1–2 sentences each.
